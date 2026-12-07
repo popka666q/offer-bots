@@ -2,7 +2,8 @@
 import os
 import time
 import re
-import requests
+import json
+import urllib.request
 
 TOKEN = os.environ["BOT_TOKEN"]
 OWNER_ID = int(os.environ["OWNER_ID"])
