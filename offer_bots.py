@@ -10,8 +10,19 @@ OWNER_ID = int(os.environ["OWNER_ID"])
 API = f"https://api.telegram.org/bot{TOKEN}/"
 
 def call(method, data):
-    r = requests.post(API + method, json=data, timeout=40)
-    return r.json()
+    url = API + method
+
+    payload = json.dumps(data).encode("utf-8")
+
+    request = urllib.request.Request(
+        url,
+        data=payload,
+        headers={"Content-Type": "application/json"},
+        method="POST"
+    )
+
+    with urllib.request.urlopen(request, timeout=40) as response:
+        return json.loads(response.read().decode("utf-8"))
 
 def send_offer(chat_id, connection_id, url, price, lang):
     gift = url.split("/")[-1]
